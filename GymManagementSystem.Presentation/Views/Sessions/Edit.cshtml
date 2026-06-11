@@ -1,0 +1,74 @@
+@model UpdateSessionViewModel
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<div class="container">
+    <main role="main" class="pb-3">
+        <header class="mb-4">
+            <h3 class="text-primary-color">Edit Session</h3>
+        </header>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card border-0 shadow-sm p-4">
+                    <form asp-controller="Sessions" asp-action="Edit" method="post">
+                        <input type="hidden" name="id" value="@ViewContext.RouteData.Values["id"]" />
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Description</label>
+                                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Start Date</label>
+                                <input asp-for="StartDateOnly" class="form-control" type="date" />
+                                <span asp-validation-for="StartDateOnly" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Start Time</label>
+                                <select asp-for="StartTimeOnly" class="form-select" asp-items="ViewBag.Times">
+                                </select>
+                                <span asp-validation-for="StartTimeOnly" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">End Date</label>
+                                <input asp-for="EndDateOnly" class="form-control" type="date" />
+                                <span asp-validation-for="EndDateOnly" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">End Time</label>
+                                <select asp-for="EndTimeOnly" class="form-select" asp-items="ViewBag.Times">
+                                </select>
+                                <span asp-validation-for="EndTimeOnly" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Trainer</label>
+                                <select asp-for="TrainerId" class="form-select" asp-items="ViewBag.Trainers">
+                                    <option value="">-- Select Trainer --</option>
+                                </select>
+                                <span asp-validation-for="TrainerId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <footer class="d-flex justify-content-end gap-3 mt-4">
+                            <a asp-controller="Sessions" asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left me-2"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-check-circle me-2"></i> Save
+                            </button>
+                        </footer>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

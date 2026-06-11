@@ -1,0 +1,78 @@
+@model SessionDto
+@{
+    ViewData["Title"] = "Session Details";
+}
+
+<div class="container">
+    <main role="main" class="pb-3">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card session-card border-0 shadow-sm">
+                        <div class="card-header bg-primary-color text-white py-3">
+                            <h4 class="mb-0">@Model.Description</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Date</small>
+                                        <strong>@Model.DateDisplay</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Time</small>
+                                        <strong>@Model.TimeRangeDisplay</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Duration</small>
+                                        <strong>@Model.Duration.ToString(@"hh\:mm") hours</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Capacity</small>
+                                        <strong>@Model.AvailableSlots slots</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Trainer</small>
+                                        <strong>@Model.TrainerName</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Category</small>
+                                        <strong>@Model.CategoryName</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="detail-box p-3 bg-light rounded">
+                                        <small class="text-muted d-block mb-1">Status</small>
+                                        <strong>
+                                            <span class="badge @(Model.Status == "Upcoming" ? "bg-primary" : Model.Status == "Ongoing" ? "bg-success" : "bg-secondary") fs-6">
+                                                @Model.Status
+                                            </span>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white d-flex justify-content-between">
+                            <a asp-controller="Sessions" asp-action="Index" class="btn btn-fill">
+                                <i class="bi bi-arrow-left me-1"></i> Back to List
+                            </a>
+                            <a asp-controller="Sessions" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline">
+                                <i class="bi bi-pencil me-1"></i> Edit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
